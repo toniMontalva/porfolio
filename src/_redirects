@@ -1,0 +1,2 @@
+# Case-study pages are rendered by Angular, so Netlify must serve the app for their URLs.
+/proyectos/*  /index.html  200

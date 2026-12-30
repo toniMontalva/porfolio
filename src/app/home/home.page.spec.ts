@@ -1,7 +1,11 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
+import { RouterTestingModule } from '@angular/router/testing';
 import { IonicModule } from '@ionic/angular';
 
-import { BackgroundComponent } from '../background/background.component';
+import { ContactoComponent } from '../contacto/contacto.component';
+import { SECTIONS } from '../content/site';
+import { ExperienciaComponent } from '../experiencia/experiencia.component';
 import { FormacionComponent } from '../formacion/formacion.component';
 import { ProyectosComponent } from '../proyectos/proyectos.component';
 import { SkillsComponent } from '../skills/skills.component';
@@ -9,60 +13,64 @@ import { ToolbarComponent } from '../toolbar/toolbar.component';
 import { HomePage } from './home.page';
 
 describe('HomePage', () => {
-  let component: HomePage;
   let fixture: ComponentFixture<HomePage>;
+  let element: HTMLElement;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       declarations: [
         HomePage,
-        BackgroundComponent,
+        ContactoComponent,
+        ExperienciaComponent,
         FormacionComponent,
         ProyectosComponent,
         SkillsComponent,
         ToolbarComponent,
       ],
-      imports: [IonicModule.forRoot()]
+      imports: [IonicModule.forRoot(), RouterTestingModule.withRoutes([{ path: '', component: HomePage }])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HomePage);
-    component = fixture.componentInstance;
+    element = fixture.nativeElement;
     fixture.detectChanges();
-  }));
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
   });
 
-  it('should pause and resume the background from the toolbar', () => {
-    const toggle: HTMLElement = fixture.nativeElement.querySelector('.animation-toggle');
-    const circles: HTMLElement = fixture.nativeElement.querySelector('.circles');
+  it('should have a section for every navigation link, in the same order', () => {
+    const ids = Array.from(element.querySelectorAll('section')).map(section => section.id);
 
-    expect(circles).not.toHaveClass('paused');
-    expect(toggle.textContent).toContain('Pausar');
-
-    toggle.click();
-    fixture.detectChanges();
-    expect(circles).toHaveClass('paused');
-    expect(toggle.textContent).toContain('Reanudar');
-
-    toggle.click();
-    fixture.detectChanges();
-    expect(circles).not.toHaveClass('paused');
+    expect(ids).toEqual(['inicio', ...SECTIONS.map(section => section.id)]);
   });
 
-  it('should give every image an alt attribute', () => {
-    const images: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('ion-img'));
+  it('should not skip heading levels', () => {
+    const levels = Array.from(element.querySelectorAll('h1, h2, h3, h4, h5, h6')).map(heading => +heading.tagName[1]);
+
+    expect(levels[0]).toBe(1);
+    expect(levels.filter(level => level === 1).length).toBe(1);
+    levels.slice(1).forEach((level, i) => expect(level - levels[i]).toBeLessThanOrEqual(1));
+  });
+
+  it('should load every image from the site itself, with a description', () => {
+    const images = Array.from(element.querySelectorAll('img'));
 
     expect(images.length).toBeGreaterThan(0);
-    expect(images.filter((image) => !image.hasAttribute('alt'))).toEqual([]);
+    images.forEach(image => {
+      expect(image.getAttribute('src')).toMatch(/^assets\//);
+      expect(image.alt).not.toBe('');
+    });
   });
 
-  it('should point "Sobre mi" at an existing section', () => {
-    const links: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('ion-toolbar ion-button'));
-    const about = links.find((link) => link.textContent.trim() === 'Sobre mi');
+  it('should show the town but not the street address', () => {
+    expect(element.querySelector('#contacto').textContent).toContain('Alzira, Valencia');
+    expect(element.textContent).not.toMatch(/calle|46600/i);
+  });
 
-    expect(about.getAttribute('href')).toBe('#Sobre_Mi');
-    expect(fixture.nativeElement.querySelector('#Sobre_Mi')).not.toBeNull();
+  it('should focus the section that was navigated to', async () => {
+    await customElements.whenDefined('ion-content');
+    await element.querySelector('ion-content').componentOnReady();
+    fixture.componentInstance.ionViewDidEnter();
+
+    await fixture.ngZone.run(() => TestBed.inject(Router).navigateByUrl('/#skills'));
+
+    expect(document.activeElement.id).toBe('skills');
   });
 });

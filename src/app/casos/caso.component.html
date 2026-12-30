@@ -1,0 +1,27 @@
+<app-toolbar></app-toolbar>
+<ion-content>
+  <article class="page-content" tabindex="-1">
+    <header class="on-navy">
+      <div class="container">
+        <a class="back" routerLink="/" fragment="proyectos">Volver a proyectos</a>
+        <h1 #heading tabindex="-1">{{ name }}</h1>
+        <p class="summary">{{ summary }}</p>
+        <dl>
+          <div *ngFor="let fact of facts">
+            <dt>{{ fact.label }}</dt>
+            <dd>{{ fact.value }}</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="container body">
+      <ng-content></ng-content>
+    </div>
+
+    <nav class="container next" aria-label="Siguiente paso">
+      <a [routerLink]="next.link">Ver el caso de {{ next.name }}</a>
+      <a routerLink="/" fragment="contacto">Contactar con Antonio</a>
+    </nav>
+  </article>
+</ion-content>

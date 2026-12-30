@@ -1,16 +1,16 @@
-<div class="main">
-  <h2 class="ion-text-center">Skills técnicas</h2>
-  <div class="wrapper">
-    <ion-list>
-      <ion-item *ngFor="let skill of skills; let i = index" (click)="openInfo(skill)">
-        <ion-thumbnail slot="start">
-          <ion-img [src]="skill.logo" alt=""></ion-img>
-        </ion-thumbnail>
-        <div class="barWrapper">
-          <div *ngIf="skill.expertise" [ngClass]="skill.keyname.toLowerCase()">{{ skill.expertise }}</div>
-          <p><b>{{ skill.name }}: </b></p><p>{{ skill.description }}</p>
+<section id="skills" class="skills" tabindex="-1" aria-labelledby="skills-titulo">
+  <div class="section container">
+    <h2 id="skills-titulo">Skills</h2>
+    <p class="lead">Cada tecnología, con la empresa o el proyecto donde la he usado.</p>
+
+    <div class="group" *ngFor="let group of groups">
+      <h3>{{ group.title }}</h3>
+      <dl>
+        <div *ngFor="let skill of group.skills">
+          <dt>{{ skill.name }}</dt>
+          <dd>{{ skill.where }}</dd>
         </div>
-      </ion-item>
-    </ion-list>
+      </dl>
+    </div>
   </div>
-</div>
+</section>

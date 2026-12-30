@@ -1,0 +1,121 @@
+<app-caso
+  name="Plazze"
+  summary="Un comparador de precios de los mismos productos en distintos supermercados, en una PWA con carrito y horarios de entrega."
+  [facts]="facts"
+  [next]="{ name: 'PAV Online', link: '/proyectos/pav-online' }"
+>
+  <section>
+    <h2>El objetivo</h2>
+    <p>
+      Comparar el precio de un mismo producto en distintos supermercados
+      (Mercadona, Consum y Carrefour) y ofrecer la mejor opción.
+    </p>
+  </section>
+
+  <section>
+    <h2>Comparar antes de comprar</h2>
+    <p>
+      Los productos equivalentes se agrupan por formato. Cada uno muestra el
+      precio y el precio por litro o kilo, y la lista se puede ordenar por precio
+      o valoración.
+    </p>
+    <div class="screens">
+      <figure *ngFor="let screen of compare">
+        <img
+          [src]="'assets/plazze/' + screen.file + '.webp'"
+          [alt]="screen.alt"
+          width="360"
+          height="770"
+          loading="lazy"
+        />
+        <figcaption>{{ screen.caption }}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>De dónde salen los precios</h2>
+    <ol class="flow">
+      <li>
+        <h3>Excel Queries</h3>
+        <p>Obtiene los datos de los supermercados.</p>
+      </li>
+      <li>
+        <h3>Servidor</h3>
+        <p>Vuelca los datos en Google Sheets.</p>
+      </li>
+      <li>
+        <h3>Google Sheets</h3>
+        <p>Actúa como API REST de productos.</p>
+      </li>
+      <li>
+        <h3>PWA</h3>
+        <p>Consulta los productos y muestra la comparación.</p>
+      </li>
+    </ol>
+    <p>
+      Firebase gestiona aparte las categorías de productos, la información de los
+      usuarios y su acceso.
+    </p>
+  </section>
+
+  <section>
+    <h2>Del carrito a la entrega</h2>
+    <p>
+      El pedido avanza en cuatro pasos: carrito, dirección, horario y resumen. La
+      dirección se busca con Google Maps, con autocompletado o geolocalización.
+    </p>
+    <div class="screens">
+      <figure *ngFor="let screen of order">
+        <img
+          [src]="'assets/plazze/' + screen.file + '.webp'"
+          [alt]="screen.alt"
+          width="360"
+          height="770"
+          loading="lazy"
+        />
+        <figcaption>{{ screen.caption }}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Implementación</h2>
+    <ul class="bullets">
+      <li>Programación reactiva con RxJS y llamadas HTTP a una API REST.</li>
+      <li>
+        Autenticación con Firebase, rutas protegidas con Angular Guards, e inicio
+        y cierre de sesión automáticos.
+      </li>
+      <li>Plugins de Capacitor: Preferences, Splash Screen y Status Bar.</li>
+      <li>
+        Animaciones con Renderer2 y CSS &#64;keyframes, y diseño responsive con
+        Ionic Grid y media queries.
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Recorrido por la app</h2>
+    <div class="clip">
+      <video
+        controls
+        muted
+        playsinline
+        preload="none"
+        poster="assets/plazze/categorias.webp"
+        width="316"
+        height="632"
+        aria-label="Vídeo sin sonido de Plazze en uso"
+        aria-describedby="recorrido-descripcion"
+      >
+        <source src="assets/plazze/recorrido.mp4" type="video/mp4" />
+      </video>
+      <p id="recorrido-descripcion">
+        Vídeo de 58 segundos, sin sonido. Va de la portada a las categorías
+        principales, abre el menú flotante y recorre los grupos de productos de
+        alimentación y frescos.
+      </p>
+    </div>
+  </section>
+</app-caso>

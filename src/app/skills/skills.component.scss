@@ -1,69 +1,52 @@
-* {
-  box-sizing: border-box;
+.skills {
+  background: var(--surface);
 }
 
-@import url('https://fonts.googleapis.com/css?family=Exo:400,700');
-
-.main {
-  background-color: black;
-  margin-top: 5vh;
-  margin-bottom: 20px;
-  border: 1px black solid;
-  border-radius: 5px;
-  font-family: 'Exo', sans-serif;
+.section > h2 {
+  margin-bottom: var(--space-1);
 }
 
-h2 {
-  color: white;
+.lead {
+  margin-bottom: var(--space-4);
 }
 
-.container {
-  width: 100%;
+.group {
+  display: grid;
+  gap: var(--space-2);
+
+  & + & {
+    margin-top: var(--space-4);
+  }
 }
 
-.angular {
-  width: 100%;
-  background-color: #04AA6D;
-  color: black;
-  text-align: center;
+dl > div {
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--line);
 }
 
-.ionic {
-  width: 100%;
-  background-color: #281ead;
-  color: white;
-  text-align: center;
+dt {
+  font-weight: 600;
 }
 
-.css {
-  width: 90%;
-  background-color: #ac5814;
-  color: white;
-  text-align: center;
+dd {
+  color: var(--text-muted);
 }
 
-.html {
-  width: 90%;
-  background-color: #e6d70f;
-  color: black;
-  text-align: center;
+@media (min-width: 40rem) {
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-3);
+  }
 }
 
-.dotnet {
-  width: 70%;
-  background-color: #701ca1;
-  text-align: center;
-  color: white;
-}
+@media (min-width: 56rem) {
+  .group {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: var(--space-4);
+  }
 
-ion-item {
-  text-align: center;
-}
-ion-item::part(native) {
-  display: flex;
-  flex-direction: column;
-}
-
-.barWrapper {
-  width: 90%;
+  h3 {
+    padding-top: 0.5rem;
+  }
 }

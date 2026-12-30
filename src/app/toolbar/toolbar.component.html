@@ -1,125 +1,28 @@
-<!-- Use this nav bar on desktop-->
-<ng-template [ngIf]="desktop">
-  <ion-toolbar class="desktop">
-    <ion-buttons slot="start">
-      <ion-button href="#Sobre_Mi">Sobre mi</ion-button>
-    </ion-buttons>
-    <ion-buttons slot="start">
-      <ion-button href="mailto:tonimontalvapastor@icloud.com">Contacto</ion-button>
-    </ion-buttons>
-    <ion-buttons slot="start">
-      <ion-button
-        href="assets/CV_Antonio_Montalva_08_25.pdf"
-        target="_blank"
+<ion-header class="ion-no-border on-navy">
+  <a class="skip-link" href="#contenido" (click)="skipToContent($event)"
+    >Saltar al contenido</a
+  >
+  <ion-toolbar>
+    <div class="container bar">
+      <a class="brand" routerLink="/" fragment="inicio">Antonio Montalvá</a>
+      <nav class="links" aria-label="Principal">
+        <a
+          *ngFor="let section of sections"
+          routerLink="/"
+          [fragment]="section.id"
+          >{{ section.label }}</a
+        >
+      </nav>
+      <a
+        class="button button-primary cv"
+        [href]="profile.cv"
         download="CV_Antonio_Montalva_08_25.pdf"
-      >CV</ion-button>
-    </ion-buttons>
-    <ion-buttons slot="end">
-      <ion-button class="animation-toggle" (click)="toggleAnimation()">
-        <ion-icon
-          slot="icon-only"
-          [name]="animationPaused ? 'play' : 'pause'"
-          aria-hidden="true"
-        ></ion-icon>
-        <span class="visually-hidden">{{
-          animationPaused
-            ? "Reanudar animación de fondo"
-            : "Pausar animación de fondo"
-        }}</span>
-      </ion-button>
-    </ion-buttons>
-    <ion-buttons slot="end">
-      <ion-button
-        href="https://github.com/toniMontalva"
-        target="_blank"
-        aria-label="GitHub (se abre en una pestaña nueva)"
+        ><span class="visually-hidden">Descargar </span>CV</a
       >
-        <ion-icon
-          slot="icon-only"
-          name="logo-github"
-          aria-hidden="true"
-        ></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <ion-buttons slot="end">
-      <ion-button
-        href="https://www.linkedin.com/in/amontalva"
-        target="_blank"
-        aria-label="LinkedIn (se abre en una pestaña nueva)"
-      >
-        <ion-icon
-          slot="icon-only"
-          name="logo-linkedin"
-          aria-hidden="true"
-        ></ion-icon>
-      </ion-button>
-    </ion-buttons>
+      <button type="button" class="menu-button" (click)="openMenu()">
+        <ion-icon name="menu" aria-hidden="true"></ion-icon>
+        Menú
+      </button>
+    </div>
   </ion-toolbar>
-</ng-template>
-
-<!--This template for mobile view-->
-<ng-template [ngIf]="mobile">
-  <ion-menu contentId="main-content">
-    <ion-content class="ion-padding">
-      <ion-menu-toggle [autoHide]="false">
-        <ion-button expand="block" color="dark" href="#Sobre_Mi">Sobre mi</ion-button>
-      </ion-menu-toggle>
-      <ion-menu-toggle [autoHide]="false">
-        <ion-button expand="block" color="dark" href="mailto:tonimontalvapastor@icloud.com">Contacto</ion-button>
-      </ion-menu-toggle>
-      <ion-menu-toggle [autoHide]="false">
-        <ion-button expand="block" color="dark"
-          href="assets/CV_Antonio_Montalva_08_25.pdf"
-          target="_blank"
-          download="CV_Antonio_Montalva_08_25.pdf"
-        >CV</ion-button>
-      </ion-menu-toggle>
-    </ion-content>
-  </ion-menu>
-
-  <ion-toolbar class="mobile" id="main-content">
-    <ion-buttons slot="start">
-      <ion-menu-button autoHide="false"></ion-menu-button>
-    </ion-buttons>
-    <ion-buttons slot="end">
-      <ion-button class="animation-toggle" (click)="toggleAnimation()">
-        <ion-icon
-          slot="icon-only"
-          [name]="animationPaused ? 'play' : 'pause'"
-          aria-hidden="true"
-        ></ion-icon>
-        <span class="visually-hidden">{{
-          animationPaused
-            ? "Reanudar animación de fondo"
-            : "Pausar animación de fondo"
-        }}</span>
-      </ion-button>
-    </ion-buttons>
-    <ion-buttons slot="end">
-      <ion-button
-        href="https://github.com/toniMontalva"
-        target="_blank"
-        aria-label="GitHub (se abre en una pestaña nueva)"
-      >
-        <ion-icon
-          slot="icon-only"
-          name="logo-github"
-          aria-hidden="true"
-        ></ion-icon>
-      </ion-button>
-    </ion-buttons>
-    <ion-buttons slot="end">
-      <ion-button
-        href="https://www.linkedin.com/in/amontalva"
-        target="_blank"
-        aria-label="LinkedIn (se abre en una pestaña nueva)"
-      >
-        <ion-icon
-          slot="icon-only"
-          name="logo-linkedin"
-          aria-hidden="true"
-        ></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ng-template>
+</ion-header>

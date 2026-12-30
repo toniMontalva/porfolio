@@ -1,0 +1,129 @@
+section + section {
+  margin-top: var(--space-5);
+}
+
+h2 {
+  margin-bottom: var(--space-2);
+}
+
+section > p,
+.bullets,
+.clip p {
+  max-width: 40em;
+}
+
+.screens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 15rem));
+  gap: var(--space-3) var(--space-2);
+  margin-top: var(--space-3);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  figcaption {
+    margin-top: var(--space-1);
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+}
+
+.flow {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  list-style: none;
+  counter-reset: step;
+
+  li {
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    background: var(--surface);
+    counter-increment: step;
+  }
+
+  h3::before {
+    content: counter(step) ". ";
+  }
+
+  p {
+    margin-top: 0.25rem;
+  }
+}
+
+.products {
+  display: grid;
+  gap: var(--space-3);
+
+  > div {
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  p {
+    margin-top: var(--space-1);
+  }
+}
+
+.details {
+  > div {
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    max-width: 40em;
+  }
+}
+
+.clip {
+  display: grid;
+  gap: var(--space-3);
+
+  video {
+    display: block;
+    width: 100%;
+    max-width: 19.75rem;
+    height: auto;
+    border-radius: var(--radius);
+    background: var(--navy);
+  }
+}
+
+@media (min-width: 40rem) {
+  .screens {
+    grid-template-columns: repeat(3, minmax(0, 15rem));
+    column-gap: var(--space-3);
+  }
+
+  .clip {
+    grid-template-columns: 19.75rem minmax(0, 1fr);
+  }
+
+  .details > div {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+}
+
+@media (min-width: 56rem) {
+  .flow {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .products {
+    grid-template-columns: 3fr 2fr;
+  }
+}

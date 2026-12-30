@@ -1,36 +1,97 @@
-.desktop {
-  --padding-start: 25%;
-  --padding-end: 25%;
-  position: sticky;
-  position: -webkit-sticky;
-  top: 0;
-  z-index: 1000;
-  --color: white !important;
-  --background: black !important;
+:host {
+  display: block;
+  order: -1;
+  position: relative;
+  z-index: 10;
 }
 
-.mobile {
-  --color: white;
-  --background: black;
+ion-toolbar {
+  --min-height: 4rem;
+  --padding-start: 0;
+  --padding-end: 0;
 }
 
-ion-toolbar ion-button {
-  --color: white;
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.brand,
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animation-toggle {
+.brand {
+  margin-right: auto;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.links {
+  display: none;
+  gap: var(--space-3);
+}
+
+.cv {
+  display: none;
+  min-height: 2.5rem;
+  padding: 0.25rem 1rem;
+}
+
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  ion-icon {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  .links {
+    display: flex;
+  }
+
+  .cv {
+    display: inline-flex;
+  }
+
+  .menu-button {
     display: none;
   }
 }
 
+.skip-link {
+  position: absolute;
+  top: var(--space-1);
+  left: var(--space-2);
+  z-index: 20;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
 
+  &:not(:focus) {
+    transform: translateY(-200%);
+  }
+}

@@ -1,35 +1,22 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { IonicModule } from '@ionic/angular';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FormacionComponent } from './formacion.component';
 
 describe('FormacionComponent', () => {
-  let component: FormacionComponent;
   let fixture: ComponentFixture<FormacionComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [ FormacionComponent ],
-      imports: [IonicModule.forRoot()]
-    }).compileComponents();
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ declarations: [FormacionComponent] }).compileComponents();
 
     fixture = TestBed.createComponent(FormacionComponent);
-    component = fixture.componentInstance;
     fixture.detectChanges();
-  }));
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
   });
 
-  it('should keep the same button when the details open', () => {
-    const button: HTMLElement = fixture.nativeElement.querySelector('.btn');
+  it('should give each certificate link its own name', () => {
+    const links: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('a'));
+    const names = links.map(link => link.textContent.replace(/\s+/g, ' ').trim());
 
-    button.click();
-    fixture.detectChanges();
-
-    expect(fixture.nativeElement.querySelector('.btn')).toBe(button);
-    expect(button.textContent).toContain('Cerrar info');
-    expect(fixture.nativeElement.textContent).toContain('Databricks');
+    expect(links.length).toBe(4);
+    expect(new Set(names).size).toBe(4);
   });
 });

@@ -1,45 +1,35 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { IonicModule } from '@ionic/angular';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
+import { IonicModule, MenuController } from '@ionic/angular';
 
 import { ToolbarComponent } from './toolbar.component';
 
 describe('ToolbarComponent', () => {
-  let component: ToolbarComponent;
   let fixture: ComponentFixture<ToolbarComponent>;
+  let element: HTMLElement;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [ ToolbarComponent ],
-      imports: [IonicModule.forRoot()]
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [ToolbarComponent],
+      imports: [IonicModule.forRoot(), RouterTestingModule],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ToolbarComponent);
-    component = fixture.componentInstance;
+    element = fixture.nativeElement;
     fixture.detectChanges();
-  }));
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
   });
 
-  it('should close the mobile menu from every menu link', () => {
-    component.desktop = false;
-    component.mobile = true;
-    fixture.detectChanges();
-    const links: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('ion-menu ion-button'));
+  it('should link to every section', () => {
+    const links = Array.from(element.querySelectorAll('.links a')).map(link => link.getAttribute('href'));
 
-    expect(links.length).toBe(3);
-    expect(links.every((link) => link.closest('ion-menu-toggle') !== null)).toBeTrue();
+    expect(links).toEqual(['/#proyectos', '/#experiencia', '/#skills', '/#formacion', '/#contacto']);
   });
 
-  it('should name the icon-only links', async () => {
-    const links: HTMLIonButtonElement[] = Array.from(fixture.nativeElement.querySelectorAll('ion-button[href^="https"]'));
-    await Promise.all(links.map((link) => link.componentOnReady()));
+  it('should open the menu from the menu button', () => {
+    const open = spyOn(TestBed.inject(MenuController), 'open');
 
-    // Ionic moves aria-label from the host to the link in its shadow root.
-    expect(links.map((link) => link.shadowRoot.querySelector('a').getAttribute('aria-label'))).toEqual([
-      'GitHub (se abre en una pestaña nueva)',
-      'LinkedIn (se abre en una pestaña nueva)',
-    ]);
+    element.querySelector<HTMLButtonElement>('.menu-button').click();
+
+    expect(open).toHaveBeenCalledWith('site-menu');
   });
 });

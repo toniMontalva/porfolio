@@ -1,37 +1,24 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { IonicModule } from '@ionic/angular';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
 
 import { ProyectosComponent } from './proyectos.component';
 
 describe('ProyectosComponent', () => {
-  let component: ProyectosComponent;
   let fixture: ComponentFixture<ProyectosComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [ ProyectosComponent ],
-      imports: [IonicModule.forRoot()]
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [ProyectosComponent],
+      imports: [RouterTestingModule],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProyectosComponent);
-    component = fixture.componentInstance;
     fixture.detectChanges();
-  }));
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
   });
 
-  it('should list the experience in reverse chronological order', () => {
-    const jobs = Array.from<HTMLElement>(
-      fixture.nativeElement.querySelectorAll('.left-side-exp + p')
-    ).map(job => job.textContent.trim());
+  it('should link to both case studies', () => {
+    const links: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('a'));
 
-    expect(jobs).toEqual([
-      'Izertis Agosto 2024 - Actualidad',
-      'PAV Online Mayo 2023 - Agosto 2024',
-      'Freelance Agosto 2022 - Septiembre 2023',
-      'Fem Esport (Alzira) Junio 2020 - Agosto 2020'
-    ]);
+    expect(links.map(link => link.getAttribute('href'))).toEqual(['/proyectos/plazze', '/proyectos/pav-online']);
   });
 });

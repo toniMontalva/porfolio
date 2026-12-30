@@ -1,164 +1,45 @@
-<div class="main">
-  <h2 class="ion-text-center">Proyectos y experiencia</h2>
+<section id="proyectos" class="section container" tabindex="-1" aria-labelledby="proyectos-titulo">
+  <h2 id="proyectos-titulo">Proyectos</h2>
 
-  <ion-list>
-    <ion-item>
-      <div class="proyecto">
-        <div class="left-side-exp">
-          <ion-thumbnail slot="start">
-            <ion-img src="../../assets/logos/izertis.webp" alt=""></ion-img>
-          </ion-thumbnail>
-          <h4><b>Desarrollador frontend</b></h4>
-        </div>
+  <article class="plazze">
+    <div class="text">
+      <h3>Plazze</h3>
+      <p>
+        PWA que compara los precios de los mismos productos en distintos
+        supermercados y ofrece la mejor opción. La desarrollé como freelance con
+        Angular 14, Ionic 6 y Capacitor.
+      </p>
+      <a class="button" routerLink="/proyectos/plazze">Ver el caso de Plazze</a>
+    </div>
+    <div class="screens">
+      <img
+        *ngFor="let screen of screens"
+        [src]="'assets/plazze/' + screen.file + '.webp'"
+        [alt]="screen.alt"
+        width="360"
+        height="770"
+        loading="lazy"
+      />
+    </div>
+  </article>
 
-        <p><b>Izertis</b> Agosto 2024 - Actualidad</p>
-        <p style="font-weight: bold;">
-          Funciones principales:
-        </p>
-
-        <ul>
-          <li>Migraciones, desarrollo desde cero y mantenimiento de proyectos</li>
-          <li>
-            Nuevos desarrollos siguiendo arquitecturas de referencia: NX
-            Monorepos, librerías con arquitectura hexagonal y últimas versiones
-            de Angular
-          </li>
-          <li>
-            Distintos proyectos para una empresa de logística portuaria: paneles
-            de información en tiempo real y dispositivos de trabajo para
-            maquinaria
-          </li>
-          <li>
-            Actualmente, en un cliente del sector seguros: nuevos desarrollos
-            para aplicativos internos de gestión y configuración de seguros
-          </li>
-        </ul>
-
-        <p style="text-decoration: underline;">Stack tecnológico</p>
-        <ul>
-          <li>Angular (16+), RxJS, Signals, standalone components</li>
-          <li>Arquitectura hexagonal, service workers, i18n</li>
-          <li>Seguridad (input sanitization, XSS), JWT, OIDC / OAuth</li>
-          <li>Git (gitflow)</li>
-        </ul>
-      </div>
-    </ion-item>
-
-    <ion-item>
-      <div class="proyecto pav">
-        <div class="left-side-exp">
-          <ion-thumbnail slot="start">
-            <ion-img src="../../assets/pav.png" alt=""></ion-img>
-          </ion-thumbnail>
-          <h4><b>Desarrollador frontend</b></h4>
-        </div>
-
-        <p><b>PAV Online</b> Mayo 2023 - Agosto 2024</p>
-        <p style="font-weight: bold;">
-          Funciones principales:
-        </p>
-
-        <ul>
-          <li>
-            Desarrollo desde cero con las últimas versiones de Angular, React,
-            Ionic y Capacitor
-          </li>
-          <li>Migración de proyectos a nuevas versiones</li>
-          <li>
-            Panel de dashboard con WebSockets (Socket.IO) y autenticación por JWT
-          </li>
-          <li>Web de franquicia de pizzerías con React y Next.js con SSR</li>
-          <li>Orientación a perfiles junior en los últimos meses</li>
-        </ul>
-
-        <p style="text-decoration: underline;">Stack tecnológico</p>
-        <ul>
-          <li>Angular 16, Ionic 7, RxJS</li>
-          <li>React 18, Next.js 14</li>
-          <li>Captcha v3, Google Maps, Here Maps</li>
-          <li>i18n, Git</li>
-        </ul>
-
-        <p style="text-decoration: underline;">Stack adicional</p>
-        <ul>
-          <li>Tests unitarios con Jasmine y Karma</li>
-          <li>Plugins nativos en Swift y Java con Capacitor</li>
-          <li>API REST, HTTP interceptors, Firebase</li>
-          <li>Docker, Storybook</li>
-        </ul>
-      </div>
-    </ion-item>
-
-    <ion-item>
-      <div class="proyecto">
-        <div class="left-side-exp">
-          <ion-thumbnail slot="start">
-            <ion-img src="../../assets/plazze.PNG" alt="Plazze"></ion-img>
-          </ion-thumbnail>
-
-          <h4><b>Desarrollador frontend</b></h4>
-        </div>
-        <p><b>Freelance</b> Agosto 2022 - Septiembre 2023</p>
-        <ul>
-          <li>Proyecto: PWA de comparador de supermercados</li>
-          <li>
-            Compara los precios de los mismos productos en distintos
-            supermercados (Mercadona, Consum, Carrefour) y ofrece la mejor
-            opción
-          </li>
-          <li>Desarrollada con Angular 14 e Ionic 6 con Capacitor</li>
-          <li>
-            Datos de los supermercados obtenidos con Excel Queries y volcados, a
-            través de un servidor, a Google Sheets, que actuaba como API REST
-          </li>
-          <li>
-            Utilización de Firebase para la gestión de categorías de productos y
-            toda la info y acceso de usuarios
-          </li>
-          <li>
-            Utilización de programación reactiva RxJS, Angular Guards,
-            animaciones con Renderer2 y con CSS queries @keyframes, diseño
-            responsive
-          </li>
-          <li>
-            <a
-              href="https://drive.google.com/drive/folders/1HgBxMgy0KUIHQ33X9Lybf43Hg256_quX?usp=sharing"
-              target="_blank"
-              >Aquí puedes encontrar unas capturas del proyecto en Drive.</a
-            >
-          </li>
-        </ul>
-      </div>
-    </ion-item>
-
-    <ion-item>
-      <div class="proyecto">
-        <div class="left-side-exp">
-          <ion-thumbnail slot="start">
-            <ion-img
-              src="https://femesport.es/wp-content/uploads/2018/10/001.png"
-              alt=""
-            ></ion-img>
-          </ion-thumbnail>
-
-          <h4>
-            <b>Desarrollador frontend (Prácticas)</b>
-          </h4>
-        </div>
-        <p><b>Fem Esport (Alzira)</b> Junio 2020 - Agosto 2020</p>
-        <ul>
-          <li>
-            Desarrollo de una PWA para la gestión de clientes, bonos y horarios
-            de clases compartidas de un gimnasio, con Ionic y Angular
-            (TypeScript).
-          </li>
-          <li>Diseño responsive con CSS y Ionic</li>
-          <li>
-            La gestión de datos, almacenamiento de archivos y autentificación de
-            usuarios guardado en la nube con la base de datos Firebase.
-          </li>
-        </ul>
-      </div>
-    </ion-item>
-  </ion-list>
-</div>
+  <div class="others">
+    <article class="pav">
+      <h3>PAV Online</h3>
+      <p>
+        Panel de administración de pedidos y app para repartidores con Angular 16
+        e Ionic 7, y web de una franquicia de pizzerías con React y Next.js.
+        Incluye plugins nativos en Swift y Java, tests y una librería compartida.
+      </p>
+      <a class="button" routerLink="/proyectos/pav-online">Ver el caso de PAV Online</a>
+    </article>
+    <article class="fem">
+      <h3>Fem Esport</h3>
+      <p>
+        PWA de un gimnasio de Alzira para gestionar clientes, bonos y horarios de
+        clases compartidas, con chat entre monitores y clientes. La desarrollé en
+        prácticas con Ionic, Angular y Firebase.
+      </p>
+    </article>
+  </div>
+</section>

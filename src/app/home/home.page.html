@@ -1,45 +1,55 @@
+<app-toolbar></app-toolbar>
 <ion-content>
-  <app-toolbar [(animationPaused)]="animationPaused"></app-toolbar>
-  <app-background [paused]="animationPaused"></app-background>
-  <ion-grid class="context">
-    <ion-row class="ion-padding">
-      <ion-col size="10" offset="1" size-md="8" offset-md="2">
-        <h1 id="Sobre_Mi">Antonio Montalvá Pastor</h1>
-        <div class="about-wrapper">
-          <div class="about">
-            <h2 style="font-size: 24px;"><b>Sobre mí</b></h2>
-            <p class="about-text">
-              ¡Bienvenido/a! <br />
-              Soy Antonio Montalvá, desarrollador frontend con amplia experiencia creando soluciones desde cero o con migraciones. Actualmente trabajo en Izertis. <br />
-
-              Estoy especializado en el desarrollo de PWA con Angular y Capacitor, y apariencia nativa con Ionic. <br /> <br />
-
-              Sigo buenas prácticas como SOLID, DRY y optimización de código para obtener sistemas escalables y eficientes.
-            </p>
+  <div class="page-content" tabindex="-1">
+    <section id="inicio" class="intro on-navy" tabindex="-1" aria-labelledby="inicio-titulo">
+      <div class="container">
+        <div class="pitch">
+          <h1 id="inicio-titulo">Antonio Montalvá Pastor</h1>
+          <p class="role">
+            Desarrollador frontend especializado en Angular, Ionic y Capacitor
+          </p>
+          <p class="summary">
+            Trabajo en Izertis, donde ahora desarrollo aplicativos internos de
+            gestión y configuración de seguros para un cliente del sector. Tengo
+            amplia experiencia creando soluciones desde cero o con migraciones, y
+            sigo buenas prácticas como SOLID y DRY para obtener sistemas
+            escalables y eficientes.
+          </p>
+          <div class="actions">
+            <a class="button button-primary" routerLink="/" fragment="proyectos">Ver proyectos</a>
+            <a
+              class="button button-outline"
+              [href]="profile.cv"
+              download="CV_Antonio_Montalva_08_25.pdf"
+              >Descargar CV</a
+            >
           </div>
         </div>
-      </ion-col>
-    </ion-row>
-    <ion-row id="Formacion">
-      <ion-col size="10" offset="1" size-md="8" offset-md="2">
-        <app-formacion></app-formacion>
-      </ion-col>
-    </ion-row>
-    <ion-row id="Proyectos">
-      <ion-col size="10" offset="1" size-md="8" offset-md="2">
-        <app-proyectos></app-proyectos>
-      </ion-col>
-    </ion-row>
-    <ion-row id="Skills">
-      <ion-col size="10" offset="1" size-md="8" offset-md="2">
-        <app-skills></app-skills>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+        <dl class="facts">
+          <div>
+            <dt>Ahora</dt>
+            <dd>Izertis, desde agosto de 2024</dd>
+          </div>
+          <div>
+            <dt>Stack principal</dt>
+            <dd>Angular, TypeScript, RxJS, Ionic, Capacitor</dd>
+          </div>
+          <div>
+            <dt>También</dt>
+            <dd>React y Next.js</dd>
+          </div>
+          <div>
+            <dt>Ubicación</dt>
+            <dd>{{ profile.location }}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <app-proyectos></app-proyectos>
+    <app-experiencia></app-experiencia>
+    <app-skills></app-skills>
+    <app-formacion></app-formacion>
+    <app-contacto></app-contacto>
+  </div>
 </ion-content>
-<footer>
-  <p>Página desarrollada con Angular e Ionic</p>
-  <p>Email contacto: <a href="mailto:tonimontalvapastor@icloud.com">tonimontalvapastor@icloud.com</a></p>
-  <p>Número de contacto: <a href="tel:+34672223198">+34 672223198</a></p>
-  <p>Dirección: Calle Jaume d’Olid Sequier 43, 2-4, 46600 Alzira, Valencia</p>
-</footer>

@@ -1,44 +1,112 @@
-* {
-  box-sizing: border-box;
-}
+.plazze {
+  --focus: var(--on-feature);
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--feature);
+  color: var(--on-feature);
 
-@import url("https://fonts.googleapis.com/css?family=Exo:400,700");
-
-.main {
-  background-color: black;
-  margin-top: 5vh;
-  border: 1px black solid;
-  border-radius: 5px;
-  font-family: "Exo", sans-serif;
-}
-
-h2 {
-  color: white;
-}
-
-.proyecto {
-  display: inline;
-}
-
-a {
-  text-decoration: none;
-  color: var(--ion-color-primary-shade);
-}
-
-@media (prefers-color-scheme: dark) {
-  a {
-    color: var(--ion-color-primary);
+  h3 {
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
   }
 }
 
-.left-side-exp {
-  display: flex;
-  align-items: center;
+.text {
+  padding: var(--space-3);
+}
 
-  ion-thumbnail {
-    width: 100%;
-    height: 100%;
-    max-width: 50px;
-    margin-right: 20px;
+article p {
+  max-width: 34em;
+  margin-top: var(--space-2);
+}
+
+.button {
+  margin-top: var(--space-3);
+  background: var(--navy);
+  color: var(--on-navy);
+
+  &:hover {
+    background: var(--navy-deep);
+  }
+}
+
+.screens {
+  display: flex;
+  gap: var(--space-2);
+  height: 20rem;
+  padding: 0 var(--space-3);
+
+  img {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    align-self: flex-start;
+    border-radius: var(--radius);
+  }
+
+  img:nth-child(3) {
+    display: none;
+  }
+}
+
+.others {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.pav {
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+@media (min-width: 40rem) {
+  .screens {
+    height: 24rem;
+
+    img:nth-child(3) {
+      display: block;
+    }
+  }
+}
+
+@media (min-width: 56rem) {
+  .plazze {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .text {
+    align-self: center;
+    padding: var(--space-4);
+  }
+
+  .screens {
+    height: 27rem;
+    padding: var(--space-4) var(--space-4) 0 0;
+  }
+
+  .others {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .pav,
+  .fem {
+    padding: var(--space-4);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .plazze .button {
+    background: var(--accent);
+    color: var(--on-accent);
+
+    &:hover {
+      background: #ffd767;
+    }
+  }
+
+  .pav .button {
+    border-color: currentColor;
   }
 }

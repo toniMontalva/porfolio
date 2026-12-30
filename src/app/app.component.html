@@ -1,3 +1,41 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <ion-menu
+    contentId="page"
+    menuId="site-menu"
+    side="end"
+    aria-label="Menú de navegación"
+    [swipeGesture]="false"
+    (ionDidClose)="restoreFocus()"
+  >
+    <ion-content>
+      <ion-menu-toggle [autoHide]="false">
+        <ion-item class="close" lines="none" button [detail]="false">
+          Cerrar menú
+          <ion-icon slot="end" name="close" aria-hidden="true"></ion-icon>
+        </ion-item>
+      </ion-menu-toggle>
+      <nav aria-label="Secciones">
+        <ion-menu-toggle *ngFor="let section of sections" [autoHide]="false">
+          <ion-item
+            lines="none"
+            [detail]="false"
+            routerLink="/"
+            [fragment]="section.id"
+            (click)="menuTarget = section.id"
+            >{{ section.label }}</ion-item
+          >
+        </ion-menu-toggle>
+        <ion-menu-toggle [autoHide]="false">
+          <ion-item
+            lines="none"
+            [detail]="false"
+            [href]="profile.cv"
+            download="CV_Antonio_Montalva_08_25.pdf"
+            >Descargar CV (PDF)</ion-item
+          >
+        </ion-menu-toggle>
+      </nav>
+    </ion-content>
+  </ion-menu>
+  <ion-router-outlet id="page"></ion-router-outlet>
 </ion-app>
