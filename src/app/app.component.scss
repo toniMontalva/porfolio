@@ -1,0 +1,29 @@
+ion-menu {
+  --width: min(20rem, 85vw);
+
+  ion-content {
+    --background: var(--navy);
+    --padding-top: calc(var(--space-3) + env(safe-area-inset-top));
+    --padding-bottom: var(--space-3);
+  }
+
+  ion-item {
+    --color: var(--on-navy);
+    --padding-start: var(--space-3);
+    --min-height: 3.5rem;
+    --background-focused: var(--accent);
+    --background-focused-opacity: 1;
+    --color-focused: var(--on-accent);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .close {
+    margin-bottom: var(--space-2);
+    font-size: 1.0625rem;
+  }
+
+  ion-icon {
+    color: inherit;
+  }
+}

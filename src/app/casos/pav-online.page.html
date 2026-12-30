@@ -1,0 +1,92 @@
+<app-caso
+  name="PAV Online"
+  summary="Un panel de administración de pedidos, una app para repartidores y la web de una franquicia de pizzerías."
+  [facts]="facts"
+  [next]="{ name: 'Plazze', link: '/proyectos/plazze' }"
+>
+  <section>
+    <h2>Qué desarrollé</h2>
+    <div class="products">
+      <div>
+        <h3>Panel y app de reparto</h3>
+        <p>
+          Un panel de administración de pedidos y una app para repartidores, con
+          Angular 16 e Ionic 7. También un panel de dashboard con WebSockets
+          (Socket.IO) y autenticación por JWT.
+        </p>
+      </div>
+      <div>
+        <h3>Web de franquicia</h3>
+        <p>
+          La web de una franquicia de pizzerías con React 18 y Next.js 14, con
+          SSR.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mi papel</h2>
+    <p>
+      Mi función principal fue el desarrollo desde cero con las últimas versiones
+      de Angular, React, Ionic y Capacitor, además de migrar proyectos a nuevas
+      versiones de Angular. En los últimos meses también orienté a perfiles
+      junior.
+    </p>
+  </section>
+
+  <section>
+    <h2>Implementación</h2>
+    <dl class="details">
+      <div>
+        <dt>Librería compartida</dt>
+        <dd>
+          Componentes, servicios, guards e interceptors reutilizables, y
+          componentes de Storybook en librerías NPM privadas.
+        </dd>
+      </div>
+      <div>
+        <dt>Datos en tiempo real</dt>
+        <dd>Conexión con el backend por API REST y sockets, con RxJS.</dd>
+      </div>
+      <div>
+        <dt>Plugins nativos</dt>
+        <dd>
+          Desarrollo en Swift y Java con Capacitor, y despliegue de las apps en
+          las tiendas.
+        </dd>
+      </div>
+      <div>
+        <dt>Acceso y errores</dt>
+        <dd>
+          Interceptors HTTP con JWT, gestión global de errores con ErrorHandler,
+          Captcha v3 y Unifonic para el login con SMS.
+        </dd>
+      </div>
+      <div>
+        <dt>Idiomas</dt>
+        <dd>
+          Interfaz multiidioma con ngx-translate, de izquierda a derecha y de
+          derecha a izquierda.
+        </dd>
+      </div>
+      <div>
+        <dt>Mapas y servicios</dt>
+        <dd>Google Maps, Here Maps y Firebase.</dd>
+      </div>
+      <div>
+        <dt>React</dt>
+        <dd>React Server Components y Redux.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Calidad y herramientas</h2>
+    <ul class="bullets">
+      <li>Tests unitarios con Jasmine y Karma en Angular, y con Jest en React.</li>
+      <li>Integración continua con GitHub Actions y control de versiones con Git.</li>
+      <li>Docker y Figma.</li>
+    </ul>
+  </section>
+</app-caso>

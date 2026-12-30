@@ -1,56 +1,34 @@
-* {
-  box-sizing: border-box;
+.columns {
+  display: grid;
+  gap: var(--space-4);
 }
 
-@import url("https://fonts.googleapis.com/css?family=Exo:400,700");
-
-.main {
-  background-color: black;
-  margin-top: 5vh;
-  border: 1px black solid;
-  // border-radius: 5px;
-  border-radius: 20px;
-  font-family: "Exo", sans-serif;
-  position: relative;
-  z-index: 2;
+.bullets {
+  margin-top: var(--space-2);
 }
 
-h2 {
-  color: white;
-}
+.entries {
+  margin-top: var(--space-2);
+  list-style: none;
 
-.separator {
-  background-color: blueviolet;
-  padding: 2px;
-}
+  li {
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--line);
+  }
 
-.formacion {
-  display: inline;
-
-  h4 {
-    font-weight: bold;
+  a {
+    display: inline-block;
+    padding: 0.25rem 0;
   }
 }
 
-.list-wrapper {
-  ion-item {
-    background: rgb(5, 6, 45);
+.name {
+  font-weight: 600;
+}
+
+@media (min-width: 56rem) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5) var(--space-4);
   }
-}
-
-a {
-  text-decoration: none;
-  color: white;
-}
-
-.certificado {
-  width: 90%;
-  max-width: 250px;
-  --background: #4e54c8;
-}
-
-.btn {
-  --background: #4e54c8;
-  width: 90%;
-  max-width: 250px;
 }

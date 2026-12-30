@@ -1,0 +1,45 @@
+.section > h2 {
+  margin-bottom: var(--space-2);
+}
+
+.email {
+  display: inline-block;
+  font-size: clamp(1.0625rem, 0.4rem + 3.2vw, 2rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+dl {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+dt,
+.made {
+  color: var(--on-navy-muted);
+}
+
+dd a {
+  display: inline-block;
+  margin-right: var(--space-2);
+  padding: 0.25rem 0;
+}
+
+.made {
+  margin-top: var(--space-5);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 40rem) {
+  dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 56rem) {
+  dl {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+}

@@ -1,25 +1,23 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { IonicModule } from '@ionic/angular';
-import { FormsModule } from '@angular/forms';
-import { HomePage } from './home.page';
 
-import { HomePageRoutingModule } from './home-routing.module';
-import { SkillsComponent } from '../skills/skills.component';
-import { BackgroundComponent } from '../background/background.component';
-import { ToolbarComponent } from '../toolbar/toolbar.component';
+import { ContactoComponent } from '../contacto/contacto.component';
+import { ExperienciaComponent } from '../experiencia/experiencia.component';
 import { FormacionComponent } from '../formacion/formacion.component';
 import { ProyectosComponent } from '../proyectos/proyectos.component';
+import { SharedModule } from '../shared/shared.module';
+import { SkillsComponent } from '../skills/skills.component';
+import { HomePageRoutingModule } from './home-routing.module';
+import { HomePage } from './home.page';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, IonicModule, HomePageRoutingModule],
+  imports: [SharedModule, HomePageRoutingModule],
   declarations: [
     HomePage,
+    ProyectosComponent,
+    ExperienciaComponent,
     SkillsComponent,
-    BackgroundComponent,
-    ToolbarComponent,
     FormacionComponent,
-    ProyectosComponent
+    ContactoComponent
   ],
 })
 export class HomePageModule {}

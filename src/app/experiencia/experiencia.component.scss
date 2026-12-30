@@ -1,0 +1,40 @@
+ol {
+  list-style: none;
+}
+
+ol > li {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--line);
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.where p:first-of-type {
+  margin-top: 0.25rem;
+}
+
+.tech {
+  margin-top: var(--space-3);
+}
+
+.case a {
+  display: inline-block;
+  padding: var(--space-1) 0;
+  font-weight: 600;
+}
+
+.bullets,
+.tech {
+  max-width: 44em;
+}
+
+@media (min-width: 56rem) {
+  ol > li {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}

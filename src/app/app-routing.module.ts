@@ -4,28 +4,26 @@ import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 const routes: Routes = [
   {
     path: '',
-    loadChildren: () => import('./home/home.module').then( m => m.HomePageModule)
+    pathMatch: 'full',
+    loadChildren: () => import('./home/home.module').then(m => m.HomePageModule)
   },
   {
-    path: '',
-    redirectTo: '',
-    pathMatch: 'full'
+    path: 'proyectos',
+    loadChildren: () => import('./casos/casos.module').then(m => m.CasosModule)
   },
   {
     path: '**',
-    redirectTo: '',
-    pathMatch: 'full'
-  },
-  {
-    path: '404',
-    redirectTo: '',
-    pathMatch: 'full'
+    redirectTo: ''
   }
 ];
 
 @NgModule({
   imports: [
-    RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })
+    RouterModule.forRoot(routes, {
+      preloadingStrategy: PreloadAllModules,
+      // Lets a section link scroll again when its section is already in the URL.
+      onSameUrlNavigation: 'reload'
+    })
   ],
   exports: [RouterModule]
 })

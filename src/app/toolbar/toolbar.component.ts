@@ -1,32 +1,25 @@
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-import { Component, OnInit } from '@angular/core';
-import { Platform } from '@ionic/angular';
+import { Component, ElementRef } from '@angular/core';
+import { MenuController } from '@ionic/angular';
+
+import { PROFILE, SECTIONS } from '../content/site';
 
 @Component({
   selector: 'app-toolbar',
   templateUrl: './toolbar.component.html',
   styleUrls: ['./toolbar.component.scss'],
 })
-export class ToolbarComponent implements OnInit {
-  mobile = false;
-  desktop = false;
+export class ToolbarComponent {
+  sections = SECTIONS;
+  profile = PROFILE;
 
-  constructor(private platform: Platform) {}
+  constructor(private menu: MenuController, private host: ElementRef<HTMLElement>) {}
 
-  ngOnInit() {
-    if (this.platform.is ('mobile')) {
-      this.mobile = true;
-    } else {
-      this.desktop = true;
-    }
-    this.platform.resize.subscribe(async => {
-      if (this.platform.is('mobile') || (this.platform.width() < 800)) {
-        this.mobile = true;
-        this.desktop = false;
-      } else {
-        this.desktop = true;
-        this.mobile = false;
-      }
-    });
+  openMenu() {
+    this.menu.open('site-menu');
+  }
+
+  skipToContent(event: Event) {
+    event.preventDefault();
+    this.host.nativeElement.closest('.ion-page')?.querySelector<HTMLElement>('.page-content')?.focus();
   }
 }

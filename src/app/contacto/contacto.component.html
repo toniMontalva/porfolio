@@ -1,0 +1,34 @@
+<section id="contacto" class="on-navy" tabindex="-1" aria-labelledby="contacto-titulo">
+  <div class="section container">
+    <h2 id="contacto-titulo">Contacto</h2>
+    <a class="email" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+    <dl>
+      <div>
+        <dt>Teléfono</dt>
+        <dd><a [href]="profile.phoneLink">{{ profile.phone }}</a></dd>
+      </div>
+      <div>
+        <dt>Ubicación</dt>
+        <dd>{{ profile.location }}</dd>
+      </div>
+      <div>
+        <dt>Perfiles</dt>
+        <dd>
+          <a [href]="profile.linkedin" target="_blank" rel="noopener"
+            >LinkedIn<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a
+          >
+          <a [href]="profile.github" target="_blank" rel="noopener"
+            >GitHub<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a
+          >
+        </dd>
+      </div>
+      <div>
+        <dt>CV</dt>
+        <dd>
+          <a [href]="profile.cv" download="CV_Antonio_Montalva_08_25.pdf">Descargar CV (PDF)</a>
+        </dd>
+      </div>
+    </dl>
+    <p class="made">Página desarrollada con Angular e Ionic.</p>
+  </div>
+</section>

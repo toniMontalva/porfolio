@@ -1,0 +1,22 @@
+<section id="experiencia" class="section container" tabindex="-1" aria-labelledby="experiencia-titulo">
+  <h2 id="experiencia-titulo">Experiencia</h2>
+
+  <ol>
+    <li *ngFor="let job of jobs">
+      <div class="where">
+        <h3>{{ job.company }}</h3>
+        <p>{{ job.role }}</p>
+        <p class="muted">{{ job.period }}</p>
+      </div>
+      <div>
+        <ul class="bullets">
+          <li *ngFor="let point of job.points">{{ point }}</li>
+        </ul>
+        <p class="tech"><b>Tecnologías:</b> {{ job.tech }}.</p>
+        <p *ngIf="job.caseStudy as caseStudy" class="case">
+          <a [routerLink]="caseStudy.link">Ver el caso de {{ caseStudy.name }}</a>
+        </p>
+      </div>
+    </li>
+  </ol>
+</section>

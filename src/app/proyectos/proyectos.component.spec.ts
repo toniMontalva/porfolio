@@ -1,24 +1,24 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { IonicModule } from '@ionic/angular';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
 
 import { ProyectosComponent } from './proyectos.component';
 
 describe('ProyectosComponent', () => {
-  let component: ProyectosComponent;
   let fixture: ComponentFixture<ProyectosComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [ ProyectosComponent ],
-      imports: [IonicModule.forRoot()]
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [ProyectosComponent],
+      imports: [RouterTestingModule],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProyectosComponent);
-    component = fixture.componentInstance;
     fixture.detectChanges();
-  }));
+  });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should link to both case studies', () => {
+    const links: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('a'));
+
+    expect(links.map(link => link.getAttribute('href'))).toEqual(['/proyectos/plazze', '/proyectos/pav-online']);
   });
 });
