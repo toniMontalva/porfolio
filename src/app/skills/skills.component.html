@@ -7,7 +7,7 @@
           <ion-img [src]="skill.logo" alt=""></ion-img>
         </ion-thumbnail>
         <div class="barWrapper">
-          <div [ngClass]="skill.keyname.toLowerCase()">{{ skill.expertise }}</div>
+          <div *ngIf="skill.expertise" [ngClass]="skill.keyname.toLowerCase()">{{ skill.expertise }}</div>
           <p><b>{{ skill.name }}: </b></p><p>{{ skill.description }}</p>
         </div>
       </ion-item>

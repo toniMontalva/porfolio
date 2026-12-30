@@ -20,7 +20,7 @@ export class SkillsComponent implements OnInit {
       keyname: 'angular',
       logo: 'assets/logos/angular.svg',
       expertise: '100%',
-      description: 'Desarrollo de componentes, servicios, rutas, guards. Inyección de servicios, utilización avanzada de rxjs operators, llamadas a API externas. Creación de librerías propias. Google Maps, Geolocation con Google API. Autentificación de usuarios con Firebase / JWT / OAuth.'
+      description: 'Angular (16+), RxJS, Signals, standalone components, service workers e i18n. Desarrollo de componentes, servicios, rutas y guards, y llamadas a API externas. NX Monorepos y librerías con arquitectura hexagonal. Google Maps, Geolocation con Google API. Autenticación de usuarios con JWT, OIDC / OAuth y Firebase. Seguridad: input sanitization, XSS.'
     },
     {
       id: 1,
@@ -28,7 +28,15 @@ export class SkillsComponent implements OnInit {
       keyname: 'ionic',
       logo: 'https://ionicframework.com/img/meta/logo.png',
       expertise: '100%',
-      description: 'Maquetación web y mobile responsive, despliegue de apps en stores. Uso de plugins de Capacitor (Guardado de información / tokens en mememoria interna). Creación de plugins nativos Capacitor (Swift y Java).'
+      description: 'Maquetación web y mobile responsive, despliegue de apps en stores. Uso de plugins de Capacitor (Guardado de información / tokens en memoria interna). Creación de plugins nativos Capacitor (Swift y Java).'
+    },
+    {
+      id: 5,
+      name: 'React y Next.js',
+      keyname: 'react',
+      logo: 'assets/logos/react.svg',
+      expertise: '',
+      description: 'React 18 y Next.js 14. Web de franquicia de pizzerías con React y Next.js con SSR.'
     },
     {
       id: 2,
@@ -36,7 +44,7 @@ export class SkillsComponent implements OnInit {
       keyname: 'dotnet',
       logo: 'assets/logos/dotnet.svg',
       expertise: '70%',
-      description: 'WinForms, Entity Framework'
+      description: 'Formación académica (DAM): WinForms, Entity Framework.'
     },
     {
       id: 3,

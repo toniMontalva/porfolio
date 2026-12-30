@@ -21,4 +21,12 @@ describe('SkillsComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should only show a level bar for skills with a level', () => {
+    const element: HTMLElement = fixture.nativeElement;
+
+    expect(element.textContent).toContain('React y Next.js');
+    expect(element.querySelector('.react')).toBeNull();
+    expect(element.querySelector('.angular')).not.toBeNull();
+  });
 });
