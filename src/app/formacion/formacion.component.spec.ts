@@ -21,4 +21,15 @@ describe('FormacionComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should keep the same button when the details open', () => {
+    const button: HTMLElement = fixture.nativeElement.querySelector('.btn');
+
+    button.click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.btn')).toBe(button);
+    expect(button.textContent).toContain('Cerrar info');
+    expect(fixture.nativeElement.textContent).toContain('Databricks');
+  });
 });

@@ -32,6 +32,16 @@ h2 {
   }
 }
 
+.list-top {
+  padding-bottom: 0;
+  border-radius: 0 20px 0 0;
+}
+
+.list-bottom {
+  padding-top: 0;
+  border-radius: 0 0 0 20px;
+}
+
 .list-wrapper {
   ion-item {
     background: rgb(5, 6, 45);

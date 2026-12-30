@@ -18,7 +18,7 @@ export class SkillsComponent implements OnInit {
       id: 0,
       name: 'Angular',
       keyname: 'angular',
-      logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Angular_full_color_logo.svg/240px-Angular_full_color_logo.svg.png',
+      logo: 'assets/logos/angular.svg',
       expertise: '100%',
       description: 'Desarrollo de componentes, servicios, rutas, guards. Inyección de servicios, utilización avanzada de rxjs operators, llamadas a API externas. Creación de librerías propias. Google Maps, Geolocation con Google API. Autentificación de usuarios con Firebase / JWT / OAuth.'
     },
@@ -34,7 +34,7 @@ export class SkillsComponent implements OnInit {
       id: 2,
       name: 'dotNET - C#',
       keyname: 'dotnet',
-      logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/.NET_Core_Logo.svg/1200px-.NET_Core_Logo.svg.png',
+      logo: 'assets/logos/dotnet.svg',
       expertise: '70%',
       description: 'WinForms, Entity Framework'
     },
@@ -42,7 +42,7 @@ export class SkillsComponent implements OnInit {
       id: 3,
       name: 'CSS, SASS, Bootstrap',
       keyname: 'css',
-      logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/CSS3_logo.svg/800px-CSS3_logo.svg.png',
+      logo: 'assets/logos/css3.svg',
       expertise: '90%',
       description: 'Diseño responsive con @media queries, flexbox. Animaciones con @keyframes. Variables globales SASS para fácil personalización de componentes.'
     },

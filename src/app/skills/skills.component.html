@@ -4,7 +4,7 @@
     <ion-list>
       <ion-item *ngFor="let skill of skills; let i = index" (click)="openInfo(skill)">
         <ion-thumbnail slot="start">
-          <ion-img [src]="skill.logo"></ion-img>
+          <ion-img [src]="skill.logo" alt=""></ion-img>
         </ion-thumbnail>
         <div class="barWrapper">
           <div [ngClass]="skill.keyname.toLowerCase()">{{ skill.expertise }}</div>

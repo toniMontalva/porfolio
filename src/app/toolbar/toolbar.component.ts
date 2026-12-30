@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-expressions */
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Platform } from '@ionic/angular';
 
 @Component({
@@ -8,6 +8,9 @@ import { Platform } from '@ionic/angular';
   styleUrls: ['./toolbar.component.scss'],
 })
 export class ToolbarComponent implements OnInit {
+  @Input() animationPaused = false;
+  @Output() animationPausedChange = new EventEmitter<boolean>();
+
   mobile = false;
   desktop = false;
 
@@ -28,5 +31,9 @@ export class ToolbarComponent implements OnInit {
         this.mobile = false;
       }
     });
+  }
+
+  toggleAnimation() {
+    this.animationPausedChange.emit(!this.animationPaused);
   }
 }

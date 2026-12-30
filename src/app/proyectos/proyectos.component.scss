@@ -22,7 +22,13 @@ h2 {
 
 a {
   text-decoration: none;
-  // color: white;
+  color: var(--ion-color-primary-shade);
+}
+
+@media (prefers-color-scheme: dark) {
+  a {
+    color: var(--ion-color-primary);
+  }
 }
 
 .left-side-exp {

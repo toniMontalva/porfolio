@@ -24,3 +24,10 @@
 @import "~@ionic/angular/css/text-alignment.css";
 @import "~@ionic/angular/css/text-transformation.css";
 @import "~@ionic/angular/css/flex-utils.css";
+
+/* Ionic only tints a focused button, which is too faint to follow with the keyboard. */
+ion-button::part(native):focus-visible,
+ion-menu-button::part(native):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}

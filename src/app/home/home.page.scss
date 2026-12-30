@@ -23,6 +23,7 @@ h1::before {
 }
 
 h1 {
+  scroll-margin-top: 90px;
   position: relative;
   font-size: 5rem;
 }
@@ -72,6 +73,17 @@ h2 {
   text-align: center;
   color: #fff;
   font-size: 20px;
+}
+
+.about-text {
+  margin: 15px 0 0;
+  padding: 0 20px 20px;
+  color: #fff;
+  font-family: "Exo", sans-serif;
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 .about-wrapper {

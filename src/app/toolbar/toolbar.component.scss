@@ -14,12 +14,22 @@
   --background: black;
 }
 
-a {
-  text-decoration: none;
-  color: white !important;
+ion-toolbar ion-button {
+  --color: white;
+}
 
-  ion-img {
-    color: white !important;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animation-toggle {
+    display: none;
   }
 }
 
