@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "frontend-code-review": {
+      "commit": "2b817480020ca1457f3c93b3509880f932a3cd01",
+      "computedHash": "c5b89cd7b0d975770a017e42033fd366dc54db6090a7ca1fb093d9faa99589d7",
+      "skillPath": "skills/frontend-code-review/SKILL.md",
+      "source": "danielteles/awesome-agent-skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "pd-portfolio-review": {
+      "commit": "c6b3fe28af3fcefe09c475c1a819791e924ec9a7",
+      "computedHash": "086b5c7c7306f89de8f0e932b98a3cbd27e739db3793a63cf77fa9ee266c59eb",
+      "skillPath": "skills/pd-portfolio-review/SKILL.md",
+      "source": "leonardobetti/pd-portfolio-review",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
